@@ -1,0 +1,8 @@
+{
+  "name": "Hunchback HBK-4G",
+  "mech": "Hunchback (50 tons)",
+  "weapons": ["AC/20", "Medium Laser", "Medium Laser", "Small Laser"],
+  "heat_sinks": 13,
+  "heat_sink_type": "single",
+  "movement_heat": 1
+}

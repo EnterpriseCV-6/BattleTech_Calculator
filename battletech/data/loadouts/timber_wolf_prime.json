@@ -1,0 +1,13 @@
+{
+  "name": "Timber Wolf Prime",
+  "mech": "Timber Wolf / Mad Cat (75 tons, Clan)",
+  "weapons": [
+    "Clan ER Large Laser", "Clan ER Large Laser",
+    "Clan LRM 20", "Clan LRM 20",
+    "Clan ER Medium Laser", "Clan ER Medium Laser",
+    "Clan Medium Pulse Laser"
+  ],
+  "heat_sinks": 15,
+  "heat_sink_type": "double",
+  "movement_heat": 2
+}

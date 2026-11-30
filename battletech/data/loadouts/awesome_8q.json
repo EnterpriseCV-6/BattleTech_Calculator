@@ -1,0 +1,8 @@
+{
+  "name": "Awesome AWS-8Q",
+  "mech": "Awesome (80 tons)",
+  "weapons": ["PPC", "PPC", "PPC", "Small Laser"],
+  "heat_sinks": 28,
+  "heat_sink_type": "single",
+  "movement_heat": 1
+}

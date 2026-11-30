@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "battletech-calc"
+version = "0.1.0"
+description = "Expected-damage calculator for BattleTech weapons and mech loadouts (Inner Sphere + Clan)."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+pretty = ["rich>=13.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+battletech = "battletech.cli:main"
+
+[tool.setuptools]
+packages = ["battletech", "battletech.core"]
+
+[tool.setuptools.package-data]
+battletech = ["data/*.json", "data/loadouts/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
