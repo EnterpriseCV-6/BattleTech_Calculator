@@ -35,22 +35,20 @@ RANGE_MOD = {"short": 0, "medium": 2, "long": 4}
 
 def target_movement_modifier(hexes: int, jumped: bool = False) -> int:
     """To-hit penalty for a target that moved ``hexes`` hexes this turn."""
-    if hexes <= 0:
+    if hexes <= 2:
         mod = 0
-    elif hexes <= 2:
-        mod = 1
     elif hexes <= 4:
-        mod = 2
+        mod = 1
     elif hexes <= 6:
-        mod = 3
+        mod = 2
     elif hexes <= 9:
-        mod = 4
+        mod = 3
     elif hexes <= 17:
-        mod = 5
+        mod = 4
     elif hexes <= 24:
-        mod = 6
+        mod = 5
     else:
-        mod = 7
+        mod = 6
     if jumped:
         mod += 1
     return mod

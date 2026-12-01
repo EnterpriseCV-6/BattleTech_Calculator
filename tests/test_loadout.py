@@ -12,11 +12,11 @@ def opt(name, dmg, heat):
 def test_dissipation_and_budget():
     single = Loadout(name="s", heat_sinks=13, heat_sink_type="single", movement_heat=1)
     assert single.dissipation() == 13
-    assert single.heat_budget() == 12
+    assert single.heat_dissipation() == 12
 
     double = Loadout(name="d", heat_sinks=10, heat_sink_type="double", movement_heat=2)
     assert double.dissipation() == 20
-    assert double.heat_budget() == 18
+    assert double.heat_dissipation() == 18
 
 
 def test_knapsack_prefers_high_value_within_budget():
@@ -71,5 +71,5 @@ def test_analyze_sustainable_respects_budget():
     loadout = Loadout(name="t", weapons=["Medium Laser", "Medium Laser", "PPC"],
                       heat_sinks=10, heat_sink_type="single", movement_heat=0)
     res = lo.analyze_loadout(loadout, db, gunnery=4, distance=3, mode="sustainable")
-    assert res.heat_generated <= loadout.heat_budget()
+    assert res.heat_generated <= loadout.heat_dissipation()
     assert res.net_heat <= 0

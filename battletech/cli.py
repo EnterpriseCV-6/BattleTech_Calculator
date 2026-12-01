@@ -209,7 +209,7 @@ def cmd_loadout_show(args, db: WeaponDB):
     print(f"  Heat sinks:   {lo.heat_sinks} {lo.heat_sink_type} "
           f"-> {lo.dissipation()} dissipation/turn")
     print(f"  Movement heat:{lo.movement_heat}")
-    print(f"  Heat budget:  {lo.heat_budget()} (for weapons)")
+    print(f"  Heat budget:  {lo.heat_dissipation()} (for weapons)")
     rows = []
     for name in lo.weapons:
         w = db.get(name)
@@ -249,8 +249,10 @@ def cmd_loadout_compare(args, db: WeaponDB):
     summary = []
     for file in args.files:
         lo = loadout_mod.load_loadout(file)
+        print(args.movement_heat)
+        print("--")
         res = loadout_mod.analyze_loadout(lo, db, gunnery=args.gunnery,
-                                          distance=args.range, mode=args.mode,
+                                          distance=args.range, mode=args.mode, heat_tolerance=args.heat_tolerance, movement_heat=args.movement_heat,
                                           **conditions)
         _print_loadout_result(res)
         summary.append([res.loadout_name, _fmt(res.expected_damage),
@@ -318,6 +320,8 @@ def build_parser() -> argparse.ArgumentParser:
     lcmp.add_argument("--gunnery", type=int, required=True)
     lcmp.add_argument("--range", type=int, required=True, help="Distance in hexes.")
     lcmp.add_argument("--mode", choices=["sustainable", "alpha"], default="sustainable")
+    lcmp.add_argument("--heat_tolerance", type=int, required=False, default=0, help="Amount of heat willing to go over budget by. (Default 0)")
+    lcmp.add_argument("--movement_heat", type=int, required=False, default=0, help="Amount of heat created by movement. (Default 0)")
     _add_condition_args(lcmp)
     lcmp.set_defaults(func=cmd_loadout_compare)
 

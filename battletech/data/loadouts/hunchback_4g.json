@@ -4,5 +4,6 @@
   "weapons": ["AC/20", "Medium Laser", "Medium Laser", "Small Laser"],
   "heat_sinks": 13,
   "heat_sink_type": "single",
-  "movement_heat": 1
+  "movement_heat": 1,
+  "targeting_computer": "False"
 }

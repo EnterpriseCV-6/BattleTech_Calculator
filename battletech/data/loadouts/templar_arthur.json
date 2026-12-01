@@ -1,0 +1,12 @@
+{
+  "name": "Templar III TLR2-J",
+  "mech": "Templar (85 tons, Mixed)",
+  "weapons": [
+    "Clan ER Small Laser", "Clan Streak SRM 6", "Clan ER Medium Laser",
+    "Clan ER PPC", "Clan ER Medium Laser", "Clan ER PPC"
+  ],
+  "heat_sinks": 17,
+  "heat_sink_type": "double",
+  "movement_heat": 2,
+  "targeting_computer": true
+}

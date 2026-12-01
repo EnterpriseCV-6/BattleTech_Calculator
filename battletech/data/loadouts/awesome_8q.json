@@ -4,5 +4,6 @@
   "weapons": ["PPC", "PPC", "PPC", "Small Laser"],
   "heat_sinks": 28,
   "heat_sink_type": "single",
-  "movement_heat": 1
+  "movement_heat": 1,
+  "targeting_computer": "False"
 }
